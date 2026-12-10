@@ -56,7 +56,7 @@ export default function UserInfo() {
                     className="px-4 py-2 rounded-md font-semibold transition-colors duration-300 bg-gray-200 text-gray-800 border border-gray-400 hover:bg-gray-300 cursor-pointer disabled:bg-gray-300 disabled:text-gray-400 disabled:cursor-not-allowed disabled:opacity-70 dark:bg-gray-700 dark:text-gray-100 dark:border-gray-500 dark:hover:bg-gray-600 dark:disabled:bg-gray-800"
                     disabled={!isFetchUsersEnabled || isLoading || (data && skip + limit >= data.total)}
                 >
-                    {data && skip + limit >= data.total ? 'No More Users' : 'Load More Users'}
+                    {isLoading ? 'Loading…' : data && skip + limit >= data.total ? 'No More Users' : 'Load More Users'}
                 </button>
                 <button
                     onClick={handleAddUser}
